@@ -1,0 +1,9 @@
+# Runtime dependencies (Streamlit Community Cloud installs this file).
+# Python 3.11+ recommended; versions pinned to the ones used for the reported results.
+streamlit==1.68.0
+scikit-learn==1.10.0
+pandas==3.1.2
+numpy==2.5.5
+joblib==1.6.0
+matplotlib==3.11.2
+seaborn==0.13.2
