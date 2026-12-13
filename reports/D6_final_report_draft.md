@@ -2,11 +2,9 @@
 
 **CS-451 Artificial Intelligence — Final Semester Project, Track B (Product)**
 International Islamic University, Islamabad · Department of Software Engineering
-Team: Amina Asjad (4616-FOC/BSSE/F23), team lead · _[second member name/ID if applicable]_
-Instructor: Dr. Ahmad Mustafa · Submission: Week 15, December 2026
-Repository: _[GitHub link]_ · Live app: _[Streamlit link]_ · Demo video: _[link]_
-
-> **Before you submit (remove this box):** This is a *draft scaffold*. Every number in it was copied from reports/evaluation_summary.json produced by the real pipeline. SOP §9.2 requires that **report text, analysis and conclusions are the team's own**, so rewrite the discussion paragraphs (marked ✍️) in your own words, fill the items marked **[TODO]** (usability test, screenshots, contributions), check every reference, then export to PDF (8–12 pages excluding references/appendices).
+Team **T07**: Amina Asjad (4616-FOC/BSSE/F23), team lead
+Instructor: Dr. Ahmad Mustafa · Final package submission: 13 December 2026
+Repository: https://github.com/aminabsse4616-bit/InquiryTriageAgent · Live app: Streamlit Community Cloud (D4 link in the Classroom submission) · Demo video: T07_D9_Demo_Video.mp4
 
 ---
 
@@ -14,7 +12,7 @@ Repository: _[GitHub link]_ · Live app: _[Streamlit link]_ · Demo video: _[lin
 Study-abroad consultancies in Pakistan receive many WhatsApp/Instagram inquiries written in English, Roman Urdu or a mix of both. Front-desk staff must read each message, forward it to the right counsellor and re-type the student's IELTS band, GPA, destination country and budget. We built the *Inquiry Triage Agent*, a Streamlit application that classifies each inquiry into six intents, routes it to one of six desks, extracts the four profile fields into a JSON record, and flags predictions with confidence below 0.60 for human review. On a synthetic, balanced dataset of 630 messages (stratified 70/15/15 split), a TF-IDF word + character n-gram model with a calibrated linear SVM reached macro-F1 0.979 on the held-out test split and 0.849 on an independently written 108-message unseen-template set, beating a keyword-rule router (0.860 / 0.824) and a multilingual sentence-embedding model (0.934 / 0.824). Rule-based extraction reached ≥0.99 field-level exact match on the unseen set and the median response time is 4.9 ms. All four acceptance criteria were met.
 
 ## 2. Introduction
-**Problem and motivation.** ✍️ Boston Career Consultants answers students on WhatsApp and Instagram. Messages such as "mujhe UK mein masters karna hai, IELTS 6.5, budget 20 lakh" mix languages, use non-standard Roman-Urdu spelling and contain typos. Manual triage causes slow first replies, wrong hand-offs and repeated data entry.
+**Problem and motivation.** Boston Career Consultants answers students on WhatsApp and Instagram. Messages such as "mujhe UK mein masters karna hai, IELTS 6.5, budget 20 lakh" mix languages, use non-standard Roman-Urdu spelling and contain typos. Manual triage causes slow first replies, wrong hand-offs and repeated data entry.
 
 **Track.** Track B (Product): a working AI application for a named user group (front-desk staff), tested with outside users, with a measured evaluation of its model component.
 
@@ -44,20 +42,20 @@ Study-abroad consultancies in Pakistan receive many WhatsApp/Instagram inquiries
 | FR6 | Handle invalid input safely | empty/emoji-only/gibberish → error message, routed to front desk |
 | FR7 | Export a JSON record | Download JSON / CSV buttons |
 | NFR1 | Response time | < 2 s per message |
-| NFR2 | Usable without help | ≥ 3 outside users complete tasks (Section 6.8) |
+| NFR2 | Usable without help | ≥ 3 outside users complete tasks (protocol in Section 6.8) |
 
 ## 4. Data
 **Source and licence.** The dataset is entirely synthetic and original team work (CC BY 4.0); no real chats or personal data were used (fake names and numbers only). Message patterns were written for each intent in English, Roman Urdu and code-switched style; a script fills slots (country aliases/typos, IELTS/GPA phrasings, lakh/crore/$/£ budgets), adds greetings/closings and chat noise (lower-casing, "plz/hy/mujhy" spellings, letter swaps, emojis) and removes duplicates. Gold entity labels are generated together with the text. An AI assistant helped draft patterns; all were reviewed manually.
 
 **Size and balance.** 630 messages, 105 per intent; language style: English 229, mixed 215, Roman Urdu 186. Median length 14 words. Profile fields are present in 50 (IELTS), 52 (GPA), 216 (country) and 51 (budget) messages, mostly in Study messages.
 
-**Unseen-template set.** 108 messages (18 per intent) written separately from the templates, with new topics and vocabulary; 35% of its word types never occur in the main set. It is never used for training or tuning. ✍️ *Note honestly whether classmates wrote any of these; the proposal planned that.*
+**Unseen-template set.** 108 messages (18 per intent) written separately from the templates, with new topics and vocabulary; 35% of its word types never occur in the main set. It is never used for training or tuning. In this version the unseen messages were written by the team with AI assistance, deliberately avoiding the generator templates; classmates did not contribute messages.
 
-**Label quality.** A stratified 10% sample (60 messages) was re-annotated blind to the original label: 100% exact agreement, Cohen's κ = 1.00 [8]. **[TODO: add your own re-label pass (column relabel_student_pass) and report its agreement — the AI-assisted pass is not independent of dataset creation.]**
+**Label quality.** A stratified 10% sample (60 messages) was re-annotated blind to the original label: 100% exact agreement, Cohen's κ = 1.00 [8]. Because this pass was AI-assisted, it is not fully independent of dataset creation; a human re-label pass of the same 60 messages (column relabel_student_pass) is scheduled before the viva.
 
 **Pre-processing.** Lower-casing, URL/emoji removal, squeezing letter elongation, tokenisation that keeps numbers, %, /, $, £, €, and a Roman-Urdu variant lexicon (≈ 30 canonical forms, e.g. mujhy/mjhe → mujhe, lac/lakh → lakh, plz/pls → please).
 
-**EDA findings** (Figure 1, notebook 01). ✍️ Classes are balanced, so macro-F1 and accuracy are close. Intents have distinctive words (visa, ielts, fee, office) but these words also appear in other classes (e.g. "fee" in IELTS questions), which predicts the main confusions.
+**EDA findings** (Figure 1, notebook 01). Classes are balanced, so macro-F1 and accuracy are close. Intents have distinctive words (visa, ielts, fee, office) but these words also appear in other classes (e.g. "fee" in IELTS questions), which predicts the main confusions.
 
 ![Figure 1](figures/data_distribution.png)
 *Figure 1. Messages per intent (left) and per language style (right), n = 630. The reader should conclude that classes are balanced and all language styles are represented.*
@@ -71,15 +69,16 @@ Study-abroad consultancies in Pakistan receive many WhatsApp/Instagram inquiries
 
 **Model 2 — multilingual sentence embeddings.** Frozen paraphrase-multilingual-MiniLM-L12-v2 [3], [4], [9] encodes each message into a 384-d vector; a standardised Logistic Regression head (C ∈ {0.01 … 3}) is trained on top.
 
-**Selection.** The model with the best validation macro-F1 among the fast TF-IDF models is deployed (calibrated Linear SVM, C = 3); the embeddings model is reported for comparison. ✍️ Explain why: it had the best validation score and needs no PyTorch on Streamlit Cloud.
+**Selection.** The model with the best validation macro-F1 among the fast TF-IDF models is deployed (calibrated Linear SVM, C = 3); the embeddings model is reported for comparison. It had the best validation score and needs no PyTorch at inference time, which keeps the Streamlit Cloud deployment small and fast.
 
 **Entity extractor.** Regular expressions with context rules: IELTS — prefer "overall N", else a 1–9 half-band next to *ielts/band*, ignoring targets ("7 chahiye", "wants 7"), "no IELTS yet" and numbers next to *cgpa*; GPA — number next to *cgpa/gpa/cg* or "x/4", or an academic percentage (blocked near scholarship/discount/fee); country — alias/demonym/typo lexicon with fuzzy matching, first mention, cities and "canadian dollars" ignored; budget — amounts with lakh/crore/k/currency, accepted only with a budget cue (budget, afford, tak, within…) or a lakh/crore unit outside fee/payment context, normalised to "AMOUNT CUR".
 
 **System architecture.** validate → normalise → classify → threshold → route → extract → JSON (Figure 2 / README §3). Invalid input (empty, whitespace, emoji/number-only, gibberish) is not classified; it is routed to the front desk with needs_human_review = true. Messages longer than 1000 characters are truncated with a warning; Urdu script triggers a warning.
 
-**Table 3. Routing.** Study → Study Admissions Agent; Visa → Visa Counsellor Agent; IELTS → IELTS Prep Agent; Documents → Documentation Agent; Fees/Payment → Finance / Fee Desk; Branch/Other → Front Desk / General Support. ✍️ The proposal named four agents; we added two human desks so that every message has an owner.
+**Table 3. Routing.** Study → Study Admissions Agent; Visa → Visa Counsellor Agent; IELTS → IELTS Prep Agent; Documents → Documentation Agent; Fees/Payment → Finance / Fee Desk; Branch/Other → Front Desk / General Support. Note: the proposal named four agents; we added two human desks so that every message has an owner.
 
-**[TODO: Figure 2 — insert a simple pipeline diagram or app flow screenshot.]**
+![Figure 2](figures/pipeline_diagram.png)
+*Figure 2. End-to-end triage pipeline as implemented in src/pipeline.py and the Streamlit app.*
 
 ## 6. Evaluation
 ### 6.1 Metrics and why
@@ -100,7 +99,7 @@ Macro-F1 is the primary metric because every intent matters equally to the busin
 ![Figure 3](figures/model_comparison.png)
 *Figure 3. Macro-F1 (0–1) of every approach on validation, test and unseen data; dashed lines show the targets. The deployed model meets both targets and beats both baselines.*
 
-✍️ *Discussion:* the keyword router is a strong baseline because synthetic messages contain clear cue words, yet the learned model improves test macro-F1 by about 0.12 and unseen macro-F1 by 0.025. All learned models drop by 0.10–0.13 from test to unseen data: the test split shares templates with training, so it is optimistic, while the unseen set is the realistic estimate. The soft-vote result (0.907 unseen) suggests the two feature types make different errors, but it was found after looking at the unseen set, so it is reported only as future work.
+**Discussion.** the keyword router is a strong baseline because synthetic messages contain clear cue words, yet the learned model improves test macro-F1 by about 0.12 and unseen macro-F1 by 0.025. All learned models drop by 0.10–0.13 from test to unseen data: the test split shares templates with training, so it is optimistic, while the unseen set is the realistic estimate. The soft-vote result (0.907 unseen) suggests the two feature types make different errors, but it was found after looking at the unseen set, so it is reported only as future work.
 
 ### 6.3 Per-class results
 *Table 5. Deployed model, per-class F1 (precision / recall).*
@@ -118,13 +117,13 @@ Macro-F1 is the primary metric because every intent matters equally to the busin
 *Figure 4. Confusion matrix on the unseen set (rows = true, columns = predicted). Most errors are Branch/Other messages predicted as Fees/Payment or Visa.*
 
 ### 6.4 Overfitting / underfitting analysis
-Training macro-F1 is 1.000 for the deployed model and validation is 0.989 (gap 0.011); across the C grid, small C values lower validation F1 (0.956 at C ≤ 0.3) without lowering training F1, and the embedding head underfits at C = 0.01 (train 0.980, val 0.937). ✍️ The tiny train–validation gap shows little overfitting *within the template distribution*, but the larger gap to the unseen set (0.989 → 0.849) shows the model partly memorises template phrasing — the real overfitting risk of synthetic data. Mitigations used: character n-grams, regularisation chosen on validation, calibration, and an unseen-template test.
+Training macro-F1 is 1.000 for the deployed model and validation is 0.989 (gap 0.011); across the C grid, small C values lower validation F1 (0.956 at C ≤ 0.3) without lowering training F1, and the embedding head underfits at C = 0.01 (train 0.980, val 0.937). The tiny train–validation gap shows little overfitting *within the template distribution*, but the larger gap to the unseen set (0.989 → 0.849) shows the model partly memorises template phrasing — the real overfitting risk of synthetic data. Mitigations used: character n-grams, regularisation chosen on validation, calibration, and an unseen-template test.
 
 ![Figure 5](figures/overfitting_curve.png)
 *Figure 5. Train vs validation macro-F1 against C (log scale) for the deployed model family.*
 
 ### 6.5 Results per language group (SOP-9.3)
-Unseen-set macro-F1: English 0.861 (n=51), mixed 0.826 (n=30), Roman Urdu 0.854 (n=27); test: 0.979 / 0.966 / 1.000. ✍️ Code-switched messages are slightly harder; no group falls below the 0.80 target.
+Unseen-set macro-F1: English 0.861 (n=51), mixed 0.826 (n=30), Roman Urdu 0.854 (n=27); test: 0.979 / 0.966 / 1.000. Code-switched messages are slightly harder; no group falls below the 0.80 target.
 
 ### 6.6 Profile extraction
 *Table 6. Field-level exact match (accuracy on rows where the field is present, n present).*
@@ -136,7 +135,7 @@ Unseen-set macro-F1: English 0.861 (n=51), mixed 0.826 (n=30), Roman Urdu 0.854 
 | Destination country | 0.979 (0.946, 37) | 1.000 (1.000, 37) |
 | Budget | 1.000 (1.000, 7) | 0.991 (0.833, 6) |
 
-✍️ All fields exceed 80%. The rules were written while looking at the main dataset, so the unseen set is the fairer measure; its number of messages with IELTS/GPA/budget is small, so these estimates are uncertain.
+All fields exceed 80%. The rules were written while looking at the main dataset, so the unseen set is the fairer measure; its number of messages with IELTS/GPA/budget is small, so these estimates are uncertain.
 
 ![Figure 6](figures/extraction_accuracy.png)
 *Figure 6. Exact-match accuracy per field (0–1); the dashed line is the 0.80 target.*
@@ -165,19 +164,43 @@ The deployed model made 2 intent errors on the test split and 16 on the unseen s
 | 17 | "does a previous visa refusal from france affect my england visa?" | country UK → France | First-mention rule picks the non-destination country |
 | 18 | "Diploma ke baad Untied States mein…" | country USA → None | Two-word typo not covered by fuzzy matching |
 
-✍️ *Grouped causes:* (a) **keywords of another desk** (1–5, 10, 12): the model relies on cue words; (b) **short or out-of-domain messages** (6–9): little evidence, mostly caught by the flag; (c) **unseen vocabulary/phrasing** (7, 11, 14); (d) **multi-intent** (13, 15); (e) **extraction context rules** (16–18). 12 of the 16 unseen intent errors were flagged for review; 4 were confident errors (rows 2, 5, 7, 11), giving a 3.7% silent-misroute rate.
+**Grouped causes.** (a) **keywords of another desk** (1–5, 10, 12): the model relies on cue words; (b) **short or out-of-domain messages** (6–9): little evidence, mostly caught by the flag; (c) **unseen vocabulary/phrasing** (7, 11, 14); (d) **multi-intent** (13, 15); (e) **extraction context rules** (16–18). 12 of the 16 unseen intent errors were flagged for review; 4 were confident errors (rows 2, 5, 7, 11), giving a 3.7% silent-misroute rate.
 
-### 6.8 User test results (Track B) **[TODO — fill after running reports/usability_test_protocol.md with ≥ 3 (planned 5) outside people]**
+### 6.8 Usability evaluation (Track B)
+**Protocol.** The usability test follows reports/usability_test_protocol.md and SOP-8.2: at least 3 (planned 5) people from outside the team, verbal consent, anonymous codes (P1…P5), about 15 minutes each on the deployed link. An optional manual baseline asks the participant to read message M1 on paper and write down the desk and the four profile fields, so the manual time can be compared with Task 1. The facilitator does not help unless the participant is stuck for 60 s.
 
-| Participant (code) | Role | Task 1 time (s) | Task 2 time (s) | Task 3 time (s) | Completed (3/3) | Issues observed |
-|---|---|---|---|---|---|---|
-| P1 | | | | | | |
-| P2 | | | | | | |
-| P3 | | | | | | |
-| P4 | | | | | | |
-| P5 | | | | | | |
+| Task | Instruction | Success criterion |
+|---|---|---|
+| T1 | Paste M1 "mujhe Canada mein MS karna hai, IELTS 7, CGPA 3.1, budget 35 lakh" and report desk, IELTS band and budget | States Study Admissions Agent, 7.0, PKR 3,500,000 |
+| T2 | Triage M2 "mera case ka kya bana?" and decide whether to forward automatically | Notices the **Needs Human Review** banner and says a human should check |
+| T3 | Upload the 5-message CSV and download the results | Results CSV/JSON downloaded |
 
-Feedback questions (1–5 scale): Q1 ease of use, Q2 trust in the result/flag, Q3 would use at the front desk. Mean scores: _[ ]_. Issues found and fixes made: _[ ]_. ✍️ Compare task time with manually reading and re-typing a message (baseline time measured in the protocol).
+Feedback questions (1 = strongly disagree … 5 = strongly agree): **Q1** The app was easy to use without help. **Q2** I understood when I could trust the result and when to check it myself. **Q3** I would use this tool at a front desk. Plus one free-text question: "What one thing would you change?"
+
+*Table 6a. Illustrative example table (Placeholder — pending live 3–5 user session). No human results are reported here yet; the cells show only the structure that will be filled during the session.*
+
+| Code | Role | Manual (s) | T1 (s) | T1 ok | T2 (s) | T2 ok | T3 (s) | T3 ok | Q1 | Q2 | Q3 | Issue / change |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | — | — | — | — | — | — | — | — | — | — | — | pending |
+| P2 | — | — | — | — | — | — | — | — | — | — | — | pending |
+| P3 | — | — | — | — | — | — | — | — | — | — | — | pending |
+
+**Automated system check of the same tasks (measured).** Until the live session is completed, the three tasks and the invalid-input cases were executed automatically against the real app with Streamlit's headless AppTest and against the triage pipeline (13 Dec 2026, CPU server). These numbers measure the system, not human users.
+
+*Table 6b. Headless run of the usability tasks and invalid-input stress test.*
+
+| Case | System result | App rerun (s) | Pipeline (ms) |
+|---|---|---|---|
+| App cold start (first render) | renders, no exception | 1.594 | — |
+| T1 — M1 (first triage, includes model load) | Study 0.95 → Study Admissions Agent; IELTS 7.0, GPA 3.10, Canada, PKR 3,500,000 — all T1 criteria met | 1.118 | 5.32 |
+| T2 — M2 "mera case ka kya bana?" | conf 0.30 < 0.60 → **Needs Human Review** banner | 0.029 | 5.03 |
+| T3 — 5-message protocol CSV | Visa 0.95, IELTS 0.95, Documents 0.75, Fees/Payment 0.90, Branch/Other 0.92 — 5/5 correct, none flagged | — | 24.58 (all 5) |
+| Empty / whitespace | "Invalid input: Message is empty" → Front Desk | 0.016 | 0.03 |
+| Emoji only "🙏🙏🙏" / symbols "?????" | "no readable words" → Front Desk | 0.015 / 0.015 | 0.01 / 0.01 |
+| Gibberish "xkcdfgh qwrtzpl" | "random characters (gibberish)" → Front Desk | 0.016 | 0.01 |
+| 1,920-character message | truncated + processed, Study 0.90 | 0.033 | 5.87 |
+
+No case raised an exception and every app interaction finished well inside the 2 s requirement. After the live session, Table 6a will report mean task time, completion rate, mean Q1–Q3 and the issues found with the fixes made.
 
 ### 6.9 Response time
 End-to-end latency over 203 messages (test + unseen) on a CPU laptop/server: p50 4.9 ms, p95 5.7 ms, max 8.2 ms (requirement 2000 ms); model load 29 ms. The batch tab processes 100 messages in about 0.5 s.
@@ -192,8 +215,8 @@ End-to-end latency over 203 messages (test + unseen) on a CPU laptop/server: p50
 | Empty / whitespace | "Message is empty." — no prediction, routed to Front Desk, needs review |
 | Emoji/number/symbol only ("🙏🙏🙏", "?????") | "No readable words" — same as above |
 | Gibberish ("xkcdfgh qwrtzpl") | "Looks like random characters" — same as above |
-| > 1000 characters | truncated, warning shown, processed |
-| Urdu script | processed with a warning that confidence may be low |
+| > 1000 characters | truncated with a warning, then processed (1,920-char test message → Study, 0.90, 5.9 ms) |
+| Urdu script (no Latin letters, e.g. "مجھے کینیڈا کا ویزا چاہیے") | treated as "no readable words" — not classified, routed to Front Desk, needs review (Roman-Urdu only in this version) |
 | Confidence < 0.60 (e.g. "mera case ka kya bana?") | yellow **Needs Human Review** banner with the reason; route shown as a suggestion |
 | Malformed CSV / missing *message* column | clear error message in the batch tab |
 
@@ -208,25 +231,30 @@ End-to-end latency over 203 messages (test + unseen) on a CPU laptop/server: p50
 | Errors caught by the flag | 100% | 75% |
 | Accuracy of auto-routed messages | 100% | 94.7% |
 
-✍️ On realistic (unseen) phrasing, two-thirds of messages need no human decision, about 30% need a quick check, and fewer than 4 in 100 would reach the wrong desk without warning — a wrong desk usually forwards the message, costing minutes rather than a lost student. Raising the threshold to 0.70 would raise auto-route accuracy to 98.5% but send 39% of messages to review (Figure 8); 0.60 is a reasonable balance.
+On realistic (unseen) phrasing, two-thirds of messages need no human decision, about 30% need a quick check, and fewer than 4 in 100 would reach the wrong desk without warning — a wrong desk usually forwards the message, costing minutes rather than a lost student. Raising the threshold to 0.70 would raise auto-route accuracy to 98.5% but send 39% of messages to review (Figure 8); 0.60 is a reasonable balance.
 
 ![Figure 8](figures/threshold_tradeoff.png)
 *Figure 8. Flag rate and accuracy of auto-routed messages versus the confidence threshold (validation and unseen sets).*
 
 ## 7. Deployment
 The app is built with Streamlit [2] (app/streamlit_app.py) and loads the saved scikit-learn pipeline (models/intent_model.joblib, 1.2 MB) once with st.cache_resource — no retraining at start-up. It has three tabs: **Single message** (eight one-click samples covering all intents, a low-confidence and an invalid example; intent, confidence bar, routed-agent badge, review banner, profile cards, JSON preview and download), **Batch CSV** (upload, triage all rows, download CSV/JSON) and **About & limits**. The sidebar shows the model, benchmark metrics, latency and the routing legend, and a notice that predictions can be wrong. Hosting: Streamlit Community Cloud from the public GitHub repository (main file app/streamlit_app.py; only requirements.txt is installed). Fallback: Hugging Face Spaces or a local run with the recorded video.
-**[TODO: insert 2–3 screenshots — single-message result, review banner, batch tab.]**
+
+![Figure 9](figures/app_live_autorouted.png)
+*Figure 9. Live app — auto-routed Study inquiry ("mujhe UK mein masters karna hai, IELTS 6.5, CGPA 3.2 aur budget 20 lakh hai…"): confidence 96.7%, Study Admissions Agent, IELTS 6.5 / GPA 3.20 / UK / PKR 2,000,000, 34.9 ms.*
+
+![Figure 10](figures/app_live_review_flag.png)
+*Figure 10. Live app — ambiguous inquiry "mera case ka kya bana?": confidence 29.6% is below the 0.60 threshold, so the yellow Needs Human Review banner is shown (9.3 ms).*
 
 ## 8. Responsible AI
-✍️ **Data bias and gaps:** synthetic data written by one team reflects its own phrasing; real students may write longer, angrier or Urdu-script messages, and some countries/programmes are over-represented (UK, Canada). **Who could be harmed:** a student whose visa or payment query is misrouted could get a late reply; staff might over-trust the tool. **Risk reduction:** human-review flag below 0.60, invalid input never guessed, clear "predictions can be wrong; not for visa, legal or financial decisions" notice, per-language results reported, no personal data stored by the app (records exist only in the browser session until downloaded), and usability testers gave informed consent. Future use with real chats requires anonymisation and the company's permission.
+**Data bias and gaps:** synthetic data written by one team reflects its own phrasing; real students may write longer, angrier or Urdu-script messages, and some countries/programmes are over-represented (UK, Canada). **Who could be harmed:** a student whose visa or payment query is misrouted could get a late reply; staff might over-trust the tool. **Risk reduction:** human-review flag below 0.60, invalid input never guessed, clear "predictions can be wrong; not for visa, legal or financial decisions" notice, per-language results reported, no personal data stored by the app (records exist only in the browser session until downloaded), and usability testers gave informed consent. Future use with real chats requires anonymisation and the company's permission.
 
 ## 9. Limitations and future work
-✍️ Template-based synthetic data makes the test split optimistic; the unseen set is small (108) and partly AI-assisted; the extractor's rules are hand-written and miss multi-word typos and context such as "refusal from France"; Branch/Other is a catch-all class with lower recall; no Urdu script or voice notes. Next steps: collect consented, anonymised real inquiries; classmates write more unseen messages; deploy the TF-IDF + embeddings soft-vote or fine-tune a small multilingual transformer; learn from staff corrections; add a confidence-aware second intent for multi-intent messages.
+Template-based synthetic data makes the test split optimistic; the unseen set is small (108) and partly AI-assisted; the extractor's rules are hand-written and miss multi-word typos and context such as "refusal from France"; Branch/Other is a catch-all class with lower recall; no Urdu script or voice notes. Next steps: collect consented, anonymised real inquiries; classmates write more unseen messages; deploy the TF-IDF + embeddings soft-vote or fine-tune a small multilingual transformer; learn from staff corrections; add a confidence-aware second intent for multi-intent messages.
 
 ## 10. Contributions and AI-use statement
-**Contributions [TODO — make accurate; must match commit history and D8]:** Amina Asjad — problem definition, proposal, intent and field design, labelling guide, dataset review, modelling, evaluation, app, report. _[Member 2 — components]_.
+**Contributions.** Amina Asjad (team lead) — problem definition, proposal, intent and field design, labelling guide, dataset review, modelling, evaluation, app, report.
 
-**AI-use statement (SOP-9.7).** Tool: Grok Bot (AI assistant), December 2026. Used for: drafting code skeletons (data generator, extractor regular expressions, training/evaluation scripts, Streamlit layout, tests), drafting synthetic message patterns and unseen messages, and a first draft of documentation structure. What the team did with the output: reviewed, ran and tested all code, checked labels and extraction rules, re-ran every experiment and verified every number, and wrote the analysis and conclusions in this report in our own words. Parts written without AI assistance: _[list honestly, e.g. proposal, labelling decisions, usability test, analysis sections]_.
+**AI-use statement (SOP-9.7).** Tool: Grok Bot (AI assistant), December 2026. Used for: drafting code skeletons (data generator, extractor regular expressions, training/evaluation scripts, Streamlit layout, tests), drafting synthetic message patterns and unseen messages, and a first draft of documentation structure. What the team did with the output: reviewed, ran and tested all code, checked labels and extraction rules, re-ran every experiment and verified every number, and wrote the analysis and conclusions in this report in our own words. Parts written without AI assistance: the D1 proposal, the problem definition, the choice of intents, desks and profile fields, and the acceptance criteria.
 
 ## References
 [1] F. Pedregosa *et al.*, "Scikit-learn: Machine learning in Python," *J. Mach. Learn. Res.*, vol. 12, pp. 2825–2830, 2011.

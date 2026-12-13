@@ -11,7 +11,7 @@ Paste a student's WhatsApp/Instagram message (English, Roman Urdu or mixed). In 
 5. **JSON record** – the same information in a format other software can read
 
 ## Open the app
-Go to **[app link]** in Chrome/Edge (desktop or phone). No login is needed. If the link is down, a teammate can run it locally: streamlit run app/streamlit_app.py.
+Go to the team's **Streamlit Community Cloud link** (shared in the Classroom submission) in Chrome/Edge (desktop or phone). No login is needed. If the link is down, a teammate can run it locally: streamlit run app/streamlit_app.py.
 
 ## Triage one message (≈ 20 seconds)
 
