@@ -4,7 +4,7 @@
 International Islamic University, Islamabad · Department of Software Engineering
 Team **T07**: Amina Asjad (4616-FOC/BSSE/F23), team lead
 Instructor: Dr. Ahmad Mustafa · Final package submission: 13 December 2026
-Repository: https://github.com/aminabsse4616-bit/InquiryTriageAgent · Live app: Streamlit Community Cloud (D4 link in the Classroom submission) · Demo video: T07_D9_Demo_Video.mp4
+Repository: https://github.com/aminabsse4616-bit/InquiryTriageAgentPublic · Live app: https://aminabsse4616-bit-inquirytriageagentpub-appstreamlit-app-nlszvq.streamlit.app/ · Demo video: T07_D9_Demo_Video.mp4
 
 ---
 

@@ -2,11 +2,11 @@
 **Roman-Urdu/English Inquiry Classification and Profile Extraction for a Study-Abroad Consultancy**
 CS-451 Artificial Intelligence · Final Semester Project · **Track B (Product)** · IIUI, Department of Software Engineering
 
-> **Live demo:** _<add Streamlit Community Cloud link after deployment>_  ·  **Demo video (D9):** _<add link>_  ·  **Report / slides:** [reports/](reports/)
+> **Live demo:** https://aminabsse4616-bit-inquirytriageagentpub-appstreamlit-app-nlszvq.streamlit.app/  ·  **Demo video (D9):** T07_D9_Demo_Video.mp4 (included in the Google Classroom submission package)  ·  **Report / slides:** [reports/](reports/)
 
 | | |
 |---|---|
-| **Team** | Amina Asjad (4616-FOC/BSSE/F23) — team lead · _<second member, if any>_ |
+| **Team** | Amina Asjad (4616-FOC/BSSE/F23) — team lead |
 | **Instructor** | Dr. Ahmad Mustafa |
 | **User** | Front-desk staff and counsellors at Boston Career Consultants |
 
@@ -91,7 +91,7 @@ Invalid input is never guessed: it is routed to the front desk with needs_human_
 ## 5. Setup and run (anyone can reproduce)
 Python 3.11+ (developed on 3.13).
 ~~~bash
-git clone <repo-url> && cd inquiry-triage-agent
+git clone https://github.com/aminabsse4616-bit/InquiryTriageAgentPublic.git && cd inquiry-triage-agent
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app/streamlit_app.py                        # opens http://localhost:8501
