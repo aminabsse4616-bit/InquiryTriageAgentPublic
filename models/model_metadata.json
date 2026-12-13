@@ -1,0 +1,32 @@
+{
+  "model_name": "tfidf_linear_svm",
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-13T11:06:58Z",
+  "classes": [
+    "Study",
+    "Visa",
+    "IELTS",
+    "Documents",
+    "Fees/Payment",
+    "Branch/Other"
+  ],
+  "hyperparameters": {
+    "C": 3.0,
+    "features": "TF-IDF word 1-2 grams + char_wb 3-5 grams (sublinear tf)",
+    "normalisation": "Roman-Urdu variant lexicon"
+  },
+  "confidence_threshold": 0.6,
+  "seed": 42,
+  "train_size": 441,
+  "validation": {
+    "accuracy": 0.9894,
+    "macro_f1": 0.9892
+  },
+  "train": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0
+  },
+  "selection_rule": "highest validation macro-F1 among TF-IDF models; embeddings model reported for comparison",
+  "sklearn_version": "1.10.0",
+  "python_version": "3.13.5"
+}
