@@ -1,0 +1,282 @@
+{
+  "seed": 42,
+  "split_sizes": {
+    "train": 441,
+    "val": 94,
+    "test": 95
+  },
+  "models": {
+    "majority_baseline": {
+      "train": {
+        "accuracy": 0.1678,
+        "macro_f1": 0.0479
+      },
+      "val": {
+        "accuracy": 0.1596,
+        "macro_f1": 0.0459
+      }
+    },
+    "keyword_router_baseline": {
+      "train": {
+        "accuracy": 0.8594,
+        "macro_f1": 0.8571
+      },
+      "val": {
+        "accuracy": 0.9043,
+        "macro_f1": 0.9032
+      }
+    },
+    "tfidf_logreg": {
+      "best_C": 3.0,
+      "grid": [
+        {
+          "C": 0.3,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9574,
+            "macro_f1": 0.9564
+          }
+        },
+        {
+          "C": 1.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9574,
+            "macro_f1": 0.9564
+          }
+        },
+        {
+          "C": 3.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9681,
+            "macro_f1": 0.9681
+          }
+        },
+        {
+          "C": 10.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9681,
+            "macro_f1": 0.9681
+          }
+        },
+        {
+          "C": 30.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9681,
+            "macro_f1": 0.9681
+          }
+        },
+        {
+          "C": 100.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9681,
+            "macro_f1": 0.9681
+          }
+        }
+      ],
+      "fit_seconds": 2.0,
+      "train": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "val": {
+        "accuracy": 0.9681,
+        "macro_f1": 0.9681
+      }
+    },
+    "tfidf_linear_svm": {
+      "best_C": 3.0,
+      "grid": [
+        {
+          "C": 0.03,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9574,
+            "macro_f1": 0.9564
+          }
+        },
+        {
+          "C": 0.1,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9574,
+            "macro_f1": 0.9564
+          }
+        },
+        {
+          "C": 0.3,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9574,
+            "macro_f1": 0.9564
+          }
+        },
+        {
+          "C": 1.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9787,
+            "macro_f1": 0.9783
+          }
+        },
+        {
+          "C": 3.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9894,
+            "macro_f1": 0.9892
+          }
+        },
+        {
+          "C": 10.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9894,
+            "macro_f1": 0.9892
+          }
+        },
+        {
+          "C": 30.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9894,
+            "macro_f1": 0.9892
+          }
+        }
+      ],
+      "fit_seconds": 0.21,
+      "train": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "val": {
+        "accuracy": 0.9894,
+        "macro_f1": 0.9892
+      }
+    },
+    "embeddings_logreg": {
+      "best_C": 0.1,
+      "grid": [
+        {
+          "C": 0.01,
+          "train": {
+            "accuracy": 0.9796,
+            "macro_f1": 0.9796
+          },
+          "val": {
+            "accuracy": 0.9362,
+            "macro_f1": 0.9366
+          }
+        },
+        {
+          "C": 0.03,
+          "train": {
+            "accuracy": 0.9955,
+            "macro_f1": 0.9955
+          },
+          "val": {
+            "accuracy": 0.9468,
+            "macro_f1": 0.9475
+          }
+        },
+        {
+          "C": 0.1,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9681,
+            "macro_f1": 0.9687
+          }
+        },
+        {
+          "C": 0.3,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9681,
+            "macro_f1": 0.9687
+          }
+        },
+        {
+          "C": 1.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9681,
+            "macro_f1": 0.9687
+          }
+        },
+        {
+          "C": 3.0,
+          "train": {
+            "accuracy": 1.0,
+            "macro_f1": 1.0
+          },
+          "val": {
+            "accuracy": 0.9574,
+            "macro_f1": 0.9588
+          }
+        }
+      ],
+      "encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "train": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0
+      },
+      "val": {
+        "accuracy": 0.9681,
+        "macro_f1": 0.9687
+      }
+    }
+  },
+  "production_model": "tfidf_linear_svm"
+}

@@ -1,0 +1,9 @@
+{
+  "relabel_pass2": {
+    "n": 60,
+    "exact_agreement": 1.0,
+    "cohens_kappa": 1.0,
+    "disagreements": []
+  },
+  "relabel_student_pass": null
+}

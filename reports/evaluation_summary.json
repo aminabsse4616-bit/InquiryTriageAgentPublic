@@ -1,0 +1,1084 @@
+{
+  "seed": 42,
+  "split_sizes": {
+    "train": 441,
+    "val": 94,
+    "test": 95,
+    "unseen": 108
+  },
+  "production_model": "tfidf_linear_svm",
+  "models": {
+    "majority_baseline": {
+      "train": {
+        "accuracy": 0.1678,
+        "macro_f1": 0.0479,
+        "weighted_f1": 0.0482
+      },
+      "val": {
+        "accuracy": 0.1596,
+        "macro_f1": 0.0459,
+        "weighted_f1": 0.0439
+      },
+      "test": {
+        "accuracy": 0.1684,
+        "macro_f1": 0.048,
+        "weighted_f1": 0.0486
+      },
+      "unseen": {
+        "accuracy": 0.1667,
+        "macro_f1": 0.0476,
+        "weighted_f1": 0.0476
+      }
+    },
+    "keyword_router_baseline": {
+      "train": {
+        "accuracy": 0.8594,
+        "macro_f1": 0.8571,
+        "weighted_f1": 0.8573
+      },
+      "val": {
+        "accuracy": 0.9043,
+        "macro_f1": 0.9032,
+        "weighted_f1": 0.9028
+      },
+      "test": {
+        "accuracy": 0.8632,
+        "macro_f1": 0.8604,
+        "weighted_f1": 0.8596
+      },
+      "unseen": {
+        "accuracy": 0.8241,
+        "macro_f1": 0.8236,
+        "weighted_f1": 0.8236
+      }
+    },
+    "tfidf_logreg": {
+      "train": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0
+      },
+      "val": {
+        "accuracy": 0.9681,
+        "macro_f1": 0.9681,
+        "weighted_f1": 0.9685
+      },
+      "test": {
+        "accuracy": 0.9684,
+        "macro_f1": 0.9683,
+        "weighted_f1": 0.9683
+      },
+      "unseen": {
+        "accuracy": 0.8426,
+        "macro_f1": 0.8407,
+        "weighted_f1": 0.8407
+      }
+    },
+    "tfidf_linear_svm": {
+      "train": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0
+      },
+      "val": {
+        "accuracy": 0.9894,
+        "macro_f1": 0.9892,
+        "weighted_f1": 0.9893
+      },
+      "test": {
+        "accuracy": 0.9789,
+        "macro_f1": 0.9788,
+        "weighted_f1": 0.9789
+      },
+      "unseen": {
+        "accuracy": 0.8519,
+        "macro_f1": 0.849,
+        "weighted_f1": 0.849
+      }
+    },
+    "embeddings_logreg": {
+      "train": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0
+      },
+      "val": {
+        "accuracy": 0.9681,
+        "macro_f1": 0.9687,
+        "weighted_f1": 0.9684
+      },
+      "test": {
+        "accuracy": 0.9368,
+        "macro_f1": 0.9345,
+        "weighted_f1": 0.9354
+      },
+      "unseen": {
+        "accuracy": 0.8241,
+        "macro_f1": 0.8243,
+        "weighted_f1": 0.8243
+      }
+    },
+    "tfidf_embeddings_softvote": {
+      "train": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0
+      },
+      "val": {
+        "accuracy": 0.9787,
+        "macro_f1": 0.9788,
+        "weighted_f1": 0.9787
+      },
+      "test": {
+        "accuracy": 0.9789,
+        "macro_f1": 0.9783,
+        "weighted_f1": 0.9788
+      },
+      "unseen": {
+        "accuracy": 0.9074,
+        "macro_f1": 0.9073,
+        "weighted_f1": 0.9073
+      },
+      "note": "Exploratory post-hoc combination; not used for model selection or deployment."
+    }
+  },
+  "production": {
+    "test": {
+      "accuracy": 0.9789,
+      "macro_f1": 0.9788,
+      "weighted_f1": 0.9789,
+      "per_class": {
+        "Study": {
+          "precision": 0.9412,
+          "recall": 1.0,
+          "f1-score": 0.9697,
+          "support": 16.0
+        },
+        "Visa": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 16.0
+        },
+        "IELTS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 16.0
+        },
+        "Documents": {
+          "precision": 1.0,
+          "recall": 0.9333,
+          "f1-score": 0.9655,
+          "support": 15.0
+        },
+        "Fees/Payment": {
+          "precision": 0.9412,
+          "recall": 1.0,
+          "f1-score": 0.9697,
+          "support": 16.0
+        },
+        "Branch/Other": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.9677,
+          "support": 16.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          15
+        ]
+      ]
+    },
+    "unseen": {
+      "accuracy": 0.8519,
+      "macro_f1": 0.849,
+      "weighted_f1": 0.849,
+      "per_class": {
+        "Study": {
+          "precision": 0.85,
+          "recall": 0.9444,
+          "f1-score": 0.8947,
+          "support": 18.0
+        },
+        "Visa": {
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1-score": 0.8333,
+          "support": 18.0
+        },
+        "IELTS": {
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1-score": 0.8333,
+          "support": 18.0
+        },
+        "Documents": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1-score": 0.9474,
+          "support": 18.0
+        },
+        "Fees/Payment": {
+          "precision": 0.7895,
+          "recall": 0.8333,
+          "f1-score": 0.8108,
+          "support": 18.0
+        },
+        "Branch/Other": {
+          "precision": 0.9231,
+          "recall": 0.6667,
+          "f1-score": 0.7742,
+          "support": 18.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          17,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          15,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          15,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          0,
+          3,
+          12
+        ]
+      ]
+    },
+    "labels_order": [
+      "Study",
+      "Visa",
+      "IELTS",
+      "Documents",
+      "Fees/Payment",
+      "Branch/Other"
+    ]
+  },
+  "overfitting": {
+    "train_macro_f1": 1.0,
+    "val_macro_f1": 0.9892,
+    "test_macro_f1": 0.9788,
+    "unseen_macro_f1": 0.849,
+    "train_val_gap": 0.0108,
+    "C_grid": [
+      {
+        "C": 0.03,
+        "train": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "val": {
+          "accuracy": 0.9574,
+          "macro_f1": 0.9564
+        }
+      },
+      {
+        "C": 0.1,
+        "train": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "val": {
+          "accuracy": 0.9574,
+          "macro_f1": 0.9564
+        }
+      },
+      {
+        "C": 0.3,
+        "train": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "val": {
+          "accuracy": 0.9574,
+          "macro_f1": 0.9564
+        }
+      },
+      {
+        "C": 1.0,
+        "train": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "val": {
+          "accuracy": 0.9787,
+          "macro_f1": 0.9783
+        }
+      },
+      {
+        "C": 3.0,
+        "train": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "val": {
+          "accuracy": 0.9894,
+          "macro_f1": 0.9892
+        }
+      },
+      {
+        "C": 10.0,
+        "train": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "val": {
+          "accuracy": 0.9894,
+          "macro_f1": 0.9892
+        }
+      },
+      {
+        "C": 30.0,
+        "train": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        },
+        "val": {
+          "accuracy": 0.9894,
+          "macro_f1": 0.9892
+        }
+      }
+    ]
+  },
+  "per_language_style": {
+    "test": {
+      "english": {
+        "n": 44,
+        "accuracy": 0.9773,
+        "macro_f1": 0.9791,
+        "weighted_f1": 0.9772
+      },
+      "mixed": {
+        "n": 31,
+        "accuracy": 0.9677,
+        "macro_f1": 0.9664,
+        "weighted_f1": 0.9691
+      },
+      "roman_urdu": {
+        "n": 20,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0
+      }
+    },
+    "unseen": {
+      "english": {
+        "n": 51,
+        "accuracy": 0.8627,
+        "macro_f1": 0.8612,
+        "weighted_f1": 0.8597
+      },
+      "mixed": {
+        "n": 30,
+        "accuracy": 0.8333,
+        "macro_f1": 0.8262,
+        "weighted_f1": 0.827
+      },
+      "roman_urdu": {
+        "n": 27,
+        "accuracy": 0.8519,
+        "macro_f1": 0.8542,
+        "weighted_f1": 0.8494
+      }
+    }
+  },
+  "human_review": {
+    "test": {
+      "threshold": 0.6,
+      "flag_rate": 0.0737,
+      "accuracy_unflagged": 1.0,
+      "accuracy_flagged": 0.7143,
+      "auto_routed_correct_pct": 0.9263,
+      "sent_to_human_pct": 0.0737,
+      "silent_misroute_pct": 0.0,
+      "errors_caught_by_flag_pct": 1.0
+    },
+    "unseen": {
+      "threshold": 0.6,
+      "flag_rate": 0.2963,
+      "accuracy_unflagged": 0.9474,
+      "accuracy_flagged": 0.625,
+      "auto_routed_correct_pct": 0.6667,
+      "sent_to_human_pct": 0.2963,
+      "silent_misroute_pct": 0.037,
+      "errors_caught_by_flag_pct": 0.75
+    }
+  },
+  "threshold_sweep": [
+    {
+      "set": "val",
+      "threshold": 0.3,
+      "flag_rate": 0.0106,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.3,
+      "flag_rate": 0.0185,
+      "accuracy_unflagged": 0.8491,
+      "silent_misroute_pct": 0.1481
+    },
+    {
+      "set": "val",
+      "threshold": 0.35,
+      "flag_rate": 0.0213,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.35,
+      "flag_rate": 0.0278,
+      "accuracy_unflagged": 0.8571,
+      "silent_misroute_pct": 0.1389
+    },
+    {
+      "set": "val",
+      "threshold": 0.4,
+      "flag_rate": 0.0319,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.4,
+      "flag_rate": 0.0463,
+      "accuracy_unflagged": 0.8738,
+      "silent_misroute_pct": 0.1204
+    },
+    {
+      "set": "val",
+      "threshold": 0.45,
+      "flag_rate": 0.0319,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.45,
+      "flag_rate": 0.0833,
+      "accuracy_unflagged": 0.8889,
+      "silent_misroute_pct": 0.1019
+    },
+    {
+      "set": "val",
+      "threshold": 0.5,
+      "flag_rate": 0.0319,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.5,
+      "flag_rate": 0.1204,
+      "accuracy_unflagged": 0.9053,
+      "silent_misroute_pct": 0.0833
+    },
+    {
+      "set": "val",
+      "threshold": 0.55,
+      "flag_rate": 0.0426,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.55,
+      "flag_rate": 0.213,
+      "accuracy_unflagged": 0.9294,
+      "silent_misroute_pct": 0.0556
+    },
+    {
+      "set": "val",
+      "threshold": 0.6,
+      "flag_rate": 0.0426,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.6,
+      "flag_rate": 0.2963,
+      "accuracy_unflagged": 0.9474,
+      "silent_misroute_pct": 0.037
+    },
+    {
+      "set": "val",
+      "threshold": 0.65,
+      "flag_rate": 0.0638,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.65,
+      "flag_rate": 0.3519,
+      "accuracy_unflagged": 0.9714,
+      "silent_misroute_pct": 0.0185
+    },
+    {
+      "set": "val",
+      "threshold": 0.7,
+      "flag_rate": 0.0745,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.7,
+      "flag_rate": 0.3889,
+      "accuracy_unflagged": 0.9848,
+      "silent_misroute_pct": 0.0093
+    },
+    {
+      "set": "val",
+      "threshold": 0.75,
+      "flag_rate": 0.0851,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.75,
+      "flag_rate": 0.5,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "val",
+      "threshold": 0.8,
+      "flag_rate": 0.1596,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.8,
+      "flag_rate": 0.6019,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "val",
+      "threshold": 0.85,
+      "flag_rate": 0.3511,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.85,
+      "flag_rate": 0.6667,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "val",
+      "threshold": 0.9,
+      "flag_rate": 0.6489,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    },
+    {
+      "set": "unseen",
+      "threshold": 0.9,
+      "flag_rate": 0.8333,
+      "accuracy_unflagged": 1.0,
+      "silent_misroute_pct": 0.0
+    }
+  ],
+  "extraction": {
+    "test": {
+      "ielts_band": {
+        "exact_match_all_rows": 1.0,
+        "accuracy_when_present": 1.0,
+        "precision_when_predicted": 1.0,
+        "n_present": 11,
+        "n_rows": 95
+      },
+      "gpa": {
+        "exact_match_all_rows": 1.0,
+        "accuracy_when_present": 1.0,
+        "precision_when_predicted": 1.0,
+        "n_present": 10,
+        "n_rows": 95
+      },
+      "country": {
+        "exact_match_all_rows": 0.9789,
+        "accuracy_when_present": 0.9459,
+        "precision_when_predicted": 0.9722,
+        "n_present": 37,
+        "n_rows": 95
+      },
+      "budget": {
+        "exact_match_all_rows": 1.0,
+        "accuracy_when_present": 1.0,
+        "precision_when_predicted": 1.0,
+        "n_present": 7,
+        "n_rows": 95
+      },
+      "overall_exact_match_all_rows": 0.9947,
+      "mean_accuracy_when_present": 0.9865
+    },
+    "unseen": {
+      "ielts_band": {
+        "exact_match_all_rows": 1.0,
+        "accuracy_when_present": 1.0,
+        "precision_when_predicted": 1.0,
+        "n_present": 6,
+        "n_rows": 108
+      },
+      "gpa": {
+        "exact_match_all_rows": 1.0,
+        "accuracy_when_present": 1.0,
+        "precision_when_predicted": 1.0,
+        "n_present": 9,
+        "n_rows": 108
+      },
+      "country": {
+        "exact_match_all_rows": 1.0,
+        "accuracy_when_present": 1.0,
+        "precision_when_predicted": 1.0,
+        "n_present": 37,
+        "n_rows": 108
+      },
+      "budget": {
+        "exact_match_all_rows": 0.9907,
+        "accuracy_when_present": 0.8333,
+        "precision_when_predicted": 1.0,
+        "n_present": 6,
+        "n_rows": 108
+      },
+      "overall_exact_match_all_rows": 0.9977,
+      "mean_accuracy_when_present": 0.9583
+    },
+    "full_dataset": {
+      "ielts_band": {
+        "exact_match_all_rows": 1.0,
+        "accuracy_when_present": 1.0,
+        "precision_when_predicted": 1.0,
+        "n_present": 50,
+        "n_rows": 630
+      },
+      "gpa": {
+        "exact_match_all_rows": 1.0,
+        "accuracy_when_present": 1.0,
+        "precision_when_predicted": 1.0,
+        "n_present": 52,
+        "n_rows": 630
+      },
+      "country": {
+        "exact_match_all_rows": 0.9905,
+        "accuracy_when_present": 0.9722,
+        "precision_when_predicted": 0.9906,
+        "n_present": 216,
+        "n_rows": 630
+      },
+      "budget": {
+        "exact_match_all_rows": 1.0,
+        "accuracy_when_present": 1.0,
+        "precision_when_predicted": 1.0,
+        "n_present": 51,
+        "n_rows": 630
+      },
+      "overall_exact_match_all_rows": 0.9976,
+      "mean_accuracy_when_present": 0.993
+    },
+    "note": "Rules were written while inspecting the main dataset, so the unseen set is the fairest extraction measure."
+  },
+  "latency": {
+    "n_messages": 203,
+    "p50_ms": 4.92,
+    "p95_ms": 5.66,
+    "max_ms": 8.17,
+    "mean_ms": 5.04,
+    "requirement_ms": 2000,
+    "meets_requirement": true,
+    "model_load_ms": 29.3
+  },
+  "error_analysis": {
+    "n_errors": 25,
+    "by_cause": {
+      "Ambiguous or multi-intent request": 7,
+      "Extraction missed value": 5,
+      "Unseen vocabulary or phrasing": 3,
+      "No typical keyword of the true intent": 2,
+      "Extraction wrong value": 2,
+      "Misleading keyword of another intent (passport)": 1,
+      "Misleading keyword of another intent (fee)": 1,
+      "Misleading keyword of another intent (university)": 1,
+      "Misleading keyword of another intent (spouse, visa)": 1,
+      "Misleading keyword of another intent (ielts)": 1,
+      "Too short / no intent cue": 1
+    },
+    "examples": [
+      {
+        "set": "test",
+        "id": "BCC-0428",
+        "type": "intent",
+        "message": "sir g Please send me the document checklist for accounting and finance plz guide",
+        "true": "Documents",
+        "predicted": "Study",
+        "confidence": 0.54,
+        "flagged_for_review": true,
+        "cause": "Ambiguous or multi-intent request"
+      },
+      {
+        "set": "test",
+        "id": "BCC-0610",
+        "type": "intent",
+        "message": "Assalam o alaikum Facebook page ka link kya hai? updates follow karni hain jazakAllah",
+        "true": "Branch/Other",
+        "predicted": "Fees/Payment",
+        "confidence": 0.248,
+        "flagged_for_review": true,
+        "cause": "Unseen vocabulary or phrasing"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-015",
+        "type": "intent",
+        "message": "Sir, kya aap medical (MBBS) ke liye China ya Kyrgyzstan mein admission karwate hain?",
+        "true": "Study",
+        "predicted": "IELTS",
+        "confidence": 0.577,
+        "flagged_for_review": true,
+        "cause": "Ambiguous or multi-intent request"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-023",
+        "type": "intent",
+        "message": "Mere husband Australia mein parh rahe hain, mujhe dependent ke tor par jana hai, kitna time lagta hai?",
+        "true": "Visa",
+        "predicted": "Study",
+        "confidence": 0.453,
+        "flagged_for_review": true,
+        "cause": "Ambiguous or multi-intent request"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-027",
+        "type": "intent",
+        "message": "passport submit kiye 3 hafte ho gaye, tracking pe kuch update nahi aa raha",
+        "true": "Visa",
+        "predicted": "Documents",
+        "confidence": 0.506,
+        "flagged_for_review": true,
+        "cause": "Misleading keyword of another intent (passport)"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-036",
+        "type": "intent",
+        "message": "Is the immigration health surcharge part of the UK visa fee or separate? I have 15 lakh saved for living costs",
+        "true": "Visa",
+        "predicted": "Fees/Payment",
+        "confidence": 0.556,
+        "flagged_for_review": true,
+        "cause": "Misleading keyword of another intent (fee)"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-042",
+        "type": "intent",
+        "message": "OET ya IELTS, nurses ke liye Australia mein kya better hai?",
+        "true": "IELTS",
+        "predicted": "Study",
+        "confidence": 0.532,
+        "flagged_for_review": true,
+        "cause": "Ambiguous or multi-intent request"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-044",
+        "type": "intent",
+        "message": "I scored band 6.5 but my university in Canada wants 7 overall. Can you train me for a quick improvement?",
+        "true": "IELTS",
+        "predicted": "Study",
+        "confidence": 0.675,
+        "flagged_for_review": false,
+        "cause": "Misleading keyword of another intent (university)"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-053",
+        "type": "intent",
+        "message": "Need IELTS Life Skills A1 for my spouse visa - do you teach that?",
+        "true": "IELTS",
+        "predicted": "Visa",
+        "confidence": 0.607,
+        "flagged_for_review": false,
+        "cause": "Misleading keyword of another intent (spouse, visa)"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-075",
+        "type": "intent",
+        "message": "Is there any early-bird discount on your counselling package this month?",
+        "true": "Fees/Payment",
+        "predicted": "Branch/Other",
+        "confidence": 0.622,
+        "flagged_for_review": false,
+        "cause": "Ambiguous or multi-intent request"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-085",
+        "type": "intent",
+        "message": "payment ki slip kahan upload karun portal par?",
+        "true": "Fees/Payment",
+        "predicted": "Documents",
+        "confidence": 0.521,
+        "flagged_for_review": true,
+        "cause": "Ambiguous or multi-intent request"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-086",
+        "type": "intent",
+        "message": "I need a refund of the IELTS course fee because I'm moving to Karachi.",
+        "true": "Fees/Payment",
+        "predicted": "IELTS",
+        "confidence": 0.488,
+        "flagged_for_review": true,
+        "cause": "Misleading keyword of another intent (ielts)"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-094",
+        "type": "intent",
+        "message": "Hello, kal walk-in ho sakti hai ya appointment leni paregi?",
+        "true": "Branch/Other",
+        "predicted": "Fees/Payment",
+        "confidence": 0.315,
+        "flagged_for_review": true,
+        "cause": "No typical keyword of the true intent"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-096",
+        "type": "intent",
+        "message": "Do you organise university fairs? When is the next one in Islamabad?",
+        "true": "Branch/Other",
+        "predicted": "Fees/Payment",
+        "confidence": 0.428,
+        "flagged_for_review": true,
+        "cause": "No typical keyword of the true intent"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-097",
+        "type": "intent",
+        "message": "shukriya bhai, aap logon ki wajah se meri admission ho gayi",
+        "true": "Branch/Other",
+        "predicted": "IELTS",
+        "confidence": 0.382,
+        "flagged_for_review": true,
+        "cause": "Ambiguous or multi-intent request"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-099",
+        "type": "intent",
+        "message": "mera number change ho gaya hai, naya 0333-5550192 save kar lein",
+        "true": "Branch/Other",
+        "predicted": "Visa",
+        "confidence": 0.715,
+        "flagged_for_review": false,
+        "cause": "Unseen vocabulary or phrasing"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-103",
+        "type": "intent",
+        "message": "Hi",
+        "true": "Branch/Other",
+        "predicted": "Visa",
+        "confidence": 0.405,
+        "flagged_for_review": true,
+        "cause": "Too short / no intent cue"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-104",
+        "type": "intent",
+        "message": "Do you also help with Hajj/Umrah or tourism packages?",
+        "true": "Branch/Other",
+        "predicted": "Fees/Payment",
+        "confidence": 0.386,
+        "flagged_for_review": true,
+        "cause": "Unseen vocabulary or phrasing"
+      },
+      {
+        "set": "unseen",
+        "id": "UNS-036",
+        "type": "extraction:budget",
+        "message": "Is the immigration health surcharge part of the UK visa fee or separate? I have 15 lakh saved for living costs",
+        "true": "1500000 PKR",
+        "predicted": null,
+        "confidence": null,
+        "flagged_for_review": null,
+        "cause": "Extraction missed value"
+      },
+      {
+        "set": "full_dataset",
+        "id": "BCC-0204",
+        "type": "extraction:country",
+        "message": "hey, does a previous visa refusal from france affect my england student visa? plz reply",
+        "true": "UK",
+        "predicted": "France",
+        "confidence": null,
+        "flagged_for_review": null,
+        "cause": "Extraction wrong value"
+      },
+      {
+        "set": "full_dataset",
+        "id": "BCC-0208",
+        "type": "extraction:country",
+        "message": "Hello I have a visa interview at the holalnd embassy next week can you prepare me? please guide \ud83d\udc4d",
+        "true": "Netherlands",
+        "predicted": null,
+        "confidence": null,
+        "flagged_for_review": null,
+        "cause": "Extraction missed value"
+      },
+      {
+        "set": "full_dataset",
+        "id": "BCC-0218",
+        "type": "extraction:country",
+        "message": "fees structure bhej dein for armeeka file processing plz",
+        "true": "USA",
+        "predicted": null,
+        "confidence": null,
+        "flagged_for_review": null,
+        "cause": "Extraction missed value"
+      },
+      {
+        "set": "full_dataset",
+        "id": "BCC-0365",
+        "type": "extraction:country",
+        "message": "sir g Diploma ke baad Untied States mein degree mil sakti? budget 2 crore hai, abhi tak ielts nahi kiya thank you",
+        "true": "USA",
+        "predicted": null,
+        "confidence": null,
+        "flagged_for_review": null,
+        "cause": "Extraction missed value"
+      },
+      {
+        "set": "full_dataset",
+        "id": "BCC-0530",
+        "type": "extraction:country",
+        "message": "Does a previous visa refusal from Austrlia affect my CANADA student visa? ??",
+        "true": "Canada",
+        "predicted": "Australia",
+        "confidence": null,
+        "flagged_for_review": null,
+        "cause": "Extraction wrong value"
+      },
+      {
+        "set": "full_dataset",
+        "id": "BCC-0576",
+        "type": "extraction:country",
+        "message": "Assalam o alaikum, fees structure bhej dein for cpyrus file processing plz",
+        "true": "Cyprus",
+        "predicted": null,
+        "confidence": null,
+        "flagged_for_review": null,
+        "cause": "Extraction missed value"
+      }
+    ]
+  },
+  "targets": {
+    "test_macro_f1>=0.85": true,
+    "unseen_macro_f1>=0.80": true,
+    "extraction_exact_match>=0.80 (unseen, every field)": true,
+    "extraction_accuracy_when_present>=0.80 (unseen, every field)": true,
+    "latency<2s": true
+  }
+}

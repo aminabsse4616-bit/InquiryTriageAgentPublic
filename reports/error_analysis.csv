@@ -1,0 +1,26 @@
+set,id,type,message,true,predicted,confidence,flagged_for_review,cause
+test,BCC-0428,intent,sir g Please send me the document checklist for accounting and finance plz guide,Documents,Study,0.54,True,Ambiguous or multi-intent request
+test,BCC-0610,intent,Assalam o alaikum Facebook page ka link kya hai? updates follow karni hain jazakAllah,Branch/Other,Fees/Payment,0.248,True,Unseen vocabulary or phrasing
+unseen,UNS-015,intent,"Sir, kya aap medical (MBBS) ke liye China ya Kyrgyzstan mein admission karwate hain?",Study,IELTS,0.577,True,Ambiguous or multi-intent request
+unseen,UNS-023,intent,"Mere husband Australia mein parh rahe hain, mujhe dependent ke tor par jana hai, kitna time lagta hai?",Visa,Study,0.453,True,Ambiguous or multi-intent request
+unseen,UNS-027,intent,"passport submit kiye 3 hafte ho gaye, tracking pe kuch update nahi aa raha",Visa,Documents,0.506,True,Misleading keyword of another intent (passport)
+unseen,UNS-036,intent,Is the immigration health surcharge part of the UK visa fee or separate? I have 15 lakh saved for living costs,Visa,Fees/Payment,0.556,True,Misleading keyword of another intent (fee)
+unseen,UNS-042,intent,"OET ya IELTS, nurses ke liye Australia mein kya better hai?",IELTS,Study,0.532,True,Ambiguous or multi-intent request
+unseen,UNS-044,intent,I scored band 6.5 but my university in Canada wants 7 overall. Can you train me for a quick improvement?,IELTS,Study,0.675,False,Misleading keyword of another intent (university)
+unseen,UNS-053,intent,Need IELTS Life Skills A1 for my spouse visa - do you teach that?,IELTS,Visa,0.607,False,"Misleading keyword of another intent (spouse, visa)"
+unseen,UNS-075,intent,Is there any early-bird discount on your counselling package this month?,Fees/Payment,Branch/Other,0.622,False,Ambiguous or multi-intent request
+unseen,UNS-085,intent,payment ki slip kahan upload karun portal par?,Fees/Payment,Documents,0.521,True,Ambiguous or multi-intent request
+unseen,UNS-086,intent,I need a refund of the IELTS course fee because I'm moving to Karachi.,Fees/Payment,IELTS,0.488,True,Misleading keyword of another intent (ielts)
+unseen,UNS-094,intent,"Hello, kal walk-in ho sakti hai ya appointment leni paregi?",Branch/Other,Fees/Payment,0.315,True,No typical keyword of the true intent
+unseen,UNS-096,intent,Do you organise university fairs? When is the next one in Islamabad?,Branch/Other,Fees/Payment,0.428,True,No typical keyword of the true intent
+unseen,UNS-097,intent,"shukriya bhai, aap logon ki wajah se meri admission ho gayi",Branch/Other,IELTS,0.382,True,Ambiguous or multi-intent request
+unseen,UNS-099,intent,"mera number change ho gaya hai, naya 0333-5550192 save kar lein",Branch/Other,Visa,0.715,False,Unseen vocabulary or phrasing
+unseen,UNS-103,intent,Hi,Branch/Other,Visa,0.405,True,Too short / no intent cue
+unseen,UNS-104,intent,Do you also help with Hajj/Umrah or tourism packages?,Branch/Other,Fees/Payment,0.386,True,Unseen vocabulary or phrasing
+unseen,UNS-036,extraction:budget,Is the immigration health surcharge part of the UK visa fee or separate? I have 15 lakh saved for living costs,1500000 PKR,,,,Extraction missed value
+full_dataset,BCC-0204,extraction:country,"hey, does a previous visa refusal from france affect my england student visa? plz reply",UK,France,,,Extraction wrong value
+full_dataset,BCC-0208,extraction:country,Hello I have a visa interview at the holalnd embassy next week can you prepare me? please guide 👍,Netherlands,,,,Extraction missed value
+full_dataset,BCC-0218,extraction:country,fees structure bhej dein for armeeka file processing plz,USA,,,,Extraction missed value
+full_dataset,BCC-0365,extraction:country,"sir g Diploma ke baad Untied States mein degree mil sakti? budget 2 crore hai, abhi tak ielts nahi kiya thank you",USA,,,,Extraction missed value
+full_dataset,BCC-0530,extraction:country,Does a previous visa refusal from Austrlia affect my CANADA student visa? ??,Canada,Australia,,,Extraction wrong value
+full_dataset,BCC-0576,extraction:country,"Assalam o alaikum, fees structure bhej dein for cpyrus file processing plz",Cyprus,,,,Extraction missed value
